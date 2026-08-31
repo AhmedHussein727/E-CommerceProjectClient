@@ -31,7 +31,27 @@ Environment settings live in `src/environments/`:
 npm run build -- --prod
 ```
 
-Output goes to the path configured as `outputPath` in `angular.json`.
+Output goes to `dist/client`.
+
+## Deploying
+
+Angular resolves `environment.prod.ts` at **build time**, so the API address must
+be set before building, not after.
+
+1. Set `apiUrl` in `src/environments/environment.prod.ts` to your deployed API,
+   e.g. `https://your-api.onrender.com/api/`.
+2. `npm ci && npm run build -- --prod`
+3. Publish `dist/client` to any static host (Netlify, Vercel, GitHub Pages).
+
+Add the resulting origin to the API's `Cors__AllowedOrigins__0` variable, or the
+browser will block every request.
+
+`src/_redirects` ships with the build so Netlify serves `index.html` for
+client-side routes. On other hosts configure the equivalent SPA fallback.
+
+Alternatively, publish `dist/client` into the API's `wwwroot` and let the API
+serve both from one origin. In that case leave `apiUrl` as the relative `api/`
+and no CORS configuration is needed.
 
 ## Notes
 

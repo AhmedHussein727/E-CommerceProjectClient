@@ -54,3 +54,6 @@ ssl/*.key
 
 # Archives / backups
 *.zip
+
+# Angular build output
+/dist
